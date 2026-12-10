@@ -19,7 +19,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - **Authentication**: **Better Auth** with closed registration & single-use invitation provisioning ([`lib/auth/auth.ts`](lib/auth/auth.ts))
 - **Object Storage**: **Cloudflare R2** (`hinthar-assets`) with metadata tracked in `file_assets`
 - **Authorization**: Application-level RBAC with Sole-Admin Anti-Lockout Invariant ([`lib/auth/rbac.ts`](lib/auth/rbac.ts))
-- **Deployment**: **Cloudflare Workers** via `@opennextjs/cloudflare` (Production URL: `https://hinthar.education`, routed via Cloudflare for SaaS O2O through `hinthar-origin.edtechhackathon.dev` to Worker `hinthar`, preserving `hinthar.education/resources*` and Google Workspace DNS)
+- **Deployment**: **Cloudflare Workers** via `@opennextjs/cloudflare` (Production URL: `https://hinthar.education`, routed via Cloudflare for SaaS O2O through `hinthar-origin.edtechhackathon.dev` to Worker `hinthar`, preserving `hinthar.education/resources*` via both the existing `hinthar-resources` Worker Route and the in-app [`app/resources/[[...path]]/route.ts`](app/resources/[[...path]]/route.ts) reverse proxy to `hinthar-resources.netlify.app`, plus Google Workspace DNS)
 - **Master Specification**: See [`spec.md`](spec.md) and [`design-system/hinthar-international-school/MASTER.md`](design-system/hinthar-international-school/MASTER.md)
 
 ## 2. Strictly 5 Public Pages & Navigation Rules
