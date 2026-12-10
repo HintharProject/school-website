@@ -109,13 +109,13 @@ export default function Navbar({
             : "border-slate-200/70"
         }`}
       >
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4">
+        <div className="max-w-[1280px] mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-[72px] flex items-center justify-between gap-2 sm:gap-4">
           {/* Left: Official Hinthar Logo & English Brand Name */}
           <Link
             href="/"
-            className="flex items-center gap-3 group min-w-0 shrink-0"
+            className="flex items-center gap-2 sm:gap-3 group min-w-0 flex-1 lg:flex-initial lg:shrink-0"
           >
-            <div className="relative h-10 w-10 sm:h-11 sm:w-11 shrink-0 rounded-full overflow-hidden bg-white ring-2 ring-[#FFD600] shadow-xs transition-transform duration-200 group-hover:scale-105">
+            <div className="relative h-9 w-9 sm:h-11 sm:w-11 shrink-0 rounded-full overflow-hidden bg-white ring-2 ring-[#FFD600] shadow-xs transition-transform duration-200 group-hover:scale-105">
               <Image
                 src={brand.logoUrl || "/images/hinthar-logo.webp"}
                 alt={brand.schoolName}
@@ -126,7 +126,7 @@ export default function Navbar({
               />
             </div>
             <div className="flex flex-col min-w-0">
-              <span className="font-extrabold tracking-tight text-[#193E8A] text-sm sm:text-base md:text-[17px] leading-tight truncate">
+              <span className="font-extrabold tracking-tight text-[#193E8A] text-[13px] min-[380px]:text-sm sm:text-base md:text-[17px] leading-tight truncate">
                 {brand.schoolName}
               </span>
               <span className="hidden sm:block text-[11px] font-semibold text-slate-600 leading-tight truncate">
@@ -172,7 +172,7 @@ export default function Navbar({
           </div>
 
           {/* Mobile Controls */}
-          <div className="flex lg:hidden items-center gap-2 shrink-0">
+          <div className="flex lg:hidden items-center gap-1.5 sm:gap-2 shrink-0">
             <LanguageToggle />
             <button
               type="button"
@@ -180,7 +180,7 @@ export default function Navbar({
               aria-label={t("nav.openMenu")}
               aria-expanded={mobileOpen}
               aria-controls="mobile-menu"
-              className="inline-flex items-center justify-center h-11 w-11 rounded-xl text-[#193E8A] hover:bg-slate-100 active:bg-slate-200 transition-colors cursor-pointer touch-manipulation"
+              className="inline-flex items-center justify-center h-10 w-10 sm:h-11 sm:w-11 rounded-xl text-[#193E8A] hover:bg-slate-100 active:bg-slate-200 transition-colors cursor-pointer touch-manipulation"
             >
               <List className="w-6 h-6" weight="bold" />
             </button>
@@ -247,7 +247,7 @@ export default function Navbar({
 
           <nav
             aria-label="Mobile"
-            className="flex-1 overflow-y-auto px-4 py-5 space-y-1.5"
+            className="flex-1 overflow-y-auto overscroll-contain px-4 py-5 space-y-1.5"
           >
             <div className="flex items-center justify-between gap-3 px-3.5 py-2.5 mb-3 rounded-xl bg-slate-50 border border-slate-200">
               <span className="text-xs font-bold text-slate-700 inline-flex items-center gap-2">
@@ -298,7 +298,7 @@ export default function Navbar({
             </div>
           </nav>
 
-          <div className="px-5 py-3.5 border-t border-slate-200 bg-slate-50 text-center">
+          <div className="px-5 py-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] border-t border-slate-200 bg-slate-50 text-center">
             <p className="text-[11px] font-medium text-slate-500">
               © {new Date().getFullYear()} {brand.schoolName}
             </p>

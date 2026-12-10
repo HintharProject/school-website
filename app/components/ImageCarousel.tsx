@@ -57,7 +57,7 @@ export default function ImageCarousel({
                   (index - 1 + uniqueImages.length) % uniqueImages.length
               );
             }}
-            className="absolute left-2.5 top-1/2 z-10 -translate-y-1/2 inline-flex items-center justify-center h-8 w-8 rounded-full bg-[#0F2759]/65 text-white hover:bg-[#0F2759]/85 backdrop-blur-xs transition-colors cursor-pointer"
+            className="absolute left-2 top-1/2 z-10 -translate-y-1/2 inline-flex items-center justify-center h-10 w-10 sm:h-9 sm:w-9 rounded-full bg-[#0F2759]/65 text-white hover:bg-[#0F2759]/85 backdrop-blur-xs transition-colors cursor-pointer touch-manipulation"
           >
             <CaretLeft className="w-4 h-4" weight="bold" />
           </button>
@@ -68,11 +68,11 @@ export default function ImageCarousel({
               event.stopPropagation();
               setActiveIndex((index) => (index + 1) % uniqueImages.length);
             }}
-            className="absolute right-2.5 top-1/2 z-10 -translate-y-1/2 inline-flex items-center justify-center h-8 w-8 rounded-full bg-[#0F2759]/65 text-white hover:bg-[#0F2759]/85 backdrop-blur-xs transition-colors cursor-pointer"
+            className="absolute right-2 top-1/2 z-10 -translate-y-1/2 inline-flex items-center justify-center h-10 w-10 sm:h-9 sm:w-9 rounded-full bg-[#0F2759]/65 text-white hover:bg-[#0F2759]/85 backdrop-blur-xs transition-colors cursor-pointer touch-manipulation"
           >
             <CaretRight className="w-4 h-4" weight="bold" />
           </button>
-          <div className="absolute bottom-2.5 left-1/2 z-10 flex -translate-x-1/2 gap-1.5">
+          <div className="absolute bottom-2 left-1/2 z-10 flex -translate-x-1/2 gap-0.5">
             {uniqueImages.map((image, index) => (
               <button
                 key={`${image}-${index}`}
@@ -82,10 +82,14 @@ export default function ImageCarousel({
                   event.stopPropagation();
                   setActiveIndex(index);
                 }}
-                className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                  index === effectiveIndex ? "w-5 bg-[#FFD600]" : "w-1.5 bg-white/75"
-                }`}
-              />
+                className="p-1 cursor-pointer touch-manipulation"
+              >
+                <span
+                  className={`block h-1.5 rounded-full transition-all ${
+                    index === effectiveIndex ? "w-5 bg-[#FFD600]" : "w-1.5 bg-white/75"
+                  }`}
+                />
+              </button>
             ))}
           </div>
         </>

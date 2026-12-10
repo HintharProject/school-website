@@ -95,8 +95,8 @@ export default function ClubsActivitiesView({
   return (
     <>
       {/* Streamlined Compact Page Hero */}
-      <section className="bg-gradient-to-b from-[#EEF3FC]/75 to-white pt-6 pb-6 sm:pt-8 sm:pb-8 border-b border-slate-200/70">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+      <section className="bg-gradient-to-b from-[#EEF3FC]/75 to-white pt-5 pb-5 sm:pt-8 sm:pb-8 border-b border-slate-200/70">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-3.5 sm:space-y-4">
           <div className="max-w-3xl space-y-2.5">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#193E8A]/15 px-3 py-1 text-[11px] font-extrabold text-[#193E8A] uppercase tracking-wider shadow-2xs">
               <UsersThree className="w-3.5 h-3.5" weight="duotone" />
@@ -123,15 +123,15 @@ export default function ClubsActivitiesView({
             id="activities"
             role="tablist"
             aria-label="Clubs and activities view switcher"
-            className="pt-1 flex flex-wrap items-center gap-2"
+            className="pt-1"
           >
-            <div className="inline-flex items-center rounded-2xl bg-slate-100 p-1 border border-slate-200">
+            <div className="w-full sm:w-auto flex overflow-x-auto no-scrollbar sm:inline-flex items-center rounded-2xl bg-slate-100 p-1 border border-slate-200">
               <button
                 type="button"
                 role="tab"
                 aria-selected={activeTab === "all"}
                 onClick={() => setActiveTab("all")}
-                className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer ${
+                className={`flex-1 sm:flex-initial shrink-0 whitespace-nowrap min-h-10 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer touch-manipulation ${
                   activeTab === "all"
                     ? "bg-[#193E8A] text-white shadow-xs"
                     : "text-slate-600 hover:text-[#193E8A]"
@@ -144,7 +144,7 @@ export default function ClubsActivitiesView({
                 role="tab"
                 aria-selected={activeTab === "clubs"}
                 onClick={() => setActiveTab("clubs")}
-                className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer ${
+                className={`flex-1 sm:flex-initial shrink-0 whitespace-nowrap min-h-10 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer touch-manipulation ${
                   activeTab === "clubs"
                     ? "bg-[#193E8A] text-white shadow-xs"
                     : "text-slate-600 hover:text-[#193E8A]"
@@ -157,7 +157,7 @@ export default function ClubsActivitiesView({
                 role="tab"
                 aria-selected={activeTab === "activities"}
                 onClick={() => setActiveTab("activities")}
-                className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer ${
+                className={`flex-1 sm:flex-initial shrink-0 whitespace-nowrap min-h-10 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer touch-manipulation ${
                   activeTab === "activities"
                     ? "bg-[#193E8A] text-white shadow-xs"
                     : "text-slate-600 hover:text-[#193E8A]"
@@ -171,20 +171,20 @@ export default function ClubsActivitiesView({
       </section>
 
       {/* Main Content & Contextual Filter Bar */}
-      <section className="py-6 sm:py-8 bg-white">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <section className="py-5 sm:py-8 bg-white">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-5 sm:space-y-6">
           {/* Secondary Sub-Filters */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-1 border-b border-slate-100">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 sm:gap-3 pb-2 border-b border-slate-100">
             {/* Club Category Filters (Visible for 'all' or 'clubs') */}
             {(activeTab === "all" || activeTab === "clubs") && (
-              <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-[11px] font-bold text-slate-400 mr-1 uppercase">
+              <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar -mx-4 px-4 pb-1 sm:mx-0 sm:px-0 sm:pb-0 sm:flex-wrap">
+                <span className="text-[11px] font-bold text-slate-400 mr-1 uppercase shrink-0">
                   {t("clubs.tabClubs")}:
                 </span>
                 <button
                   type="button"
                   onClick={() => setClubCategory("all")}
-                  className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                  className={`shrink-0 whitespace-nowrap min-h-9 px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer touch-manipulation ${
                     clubCategory === "all"
                       ? "bg-[#193E8A] text-white shadow-2xs"
                       : "bg-slate-100 text-slate-600 hover:text-[#193E8A]"
@@ -199,7 +199,7 @@ export default function ClubsActivitiesView({
                       key={cat}
                       type="button"
                       onClick={() => setClubCategory(cat)}
-                      className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                      className={`shrink-0 whitespace-nowrap min-h-9 px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer touch-manipulation ${
                         active
                           ? "bg-[#193E8A] text-white shadow-2xs"
                           : "bg-slate-100 text-slate-600 hover:text-[#193E8A]"
@@ -214,8 +214,8 @@ export default function ClubsActivitiesView({
 
             {/* Event Status Filters (Visible for 'all' or 'activities') */}
             {(activeTab === "all" || activeTab === "activities") && (
-              <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-[11px] font-bold text-slate-400 mr-1 uppercase">
+              <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar -mx-4 px-4 pb-1 sm:mx-0 sm:px-0 sm:pb-0 sm:flex-wrap">
+                <span className="text-[11px] font-bold text-slate-400 mr-1 uppercase shrink-0">
                   {t("clubs.tabActivities")}:
                 </span>
                 {(
@@ -232,7 +232,7 @@ export default function ClubsActivitiesView({
                       key={key}
                       type="button"
                       onClick={() => setEventStatus(key)}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                      className={`shrink-0 whitespace-nowrap min-h-9 px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer touch-manipulation ${
                         active
                           ? "bg-[#193E8A] text-white shadow-2xs"
                           : "bg-white border border-slate-200 text-slate-600 hover:text-[#193E8A]"
@@ -247,7 +247,7 @@ export default function ClubsActivitiesView({
                   <button
                     type="button"
                     onClick={() => setSelectedClubId("all")}
-                    className="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-[#FFD600] text-[#162033] cursor-pointer"
+                    className="shrink-0 whitespace-nowrap min-h-9 px-3 py-1.5 rounded-xl text-xs font-extrabold bg-[#FFD600] text-[#162033] cursor-pointer touch-manipulation"
                   >
                     {clubMap.get(selectedClubId)} ×
                   </button>
@@ -285,7 +285,7 @@ export default function ClubsActivitiesView({
                     {t("clubs.emptyClubs")}
                   </div>
                 ) : (
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                     {filteredClubs.map((club) => (
                       <ClubCard
                         key={club.id}
@@ -328,7 +328,7 @@ export default function ClubsActivitiesView({
                     {t("clubs.emptyEvents")}
                   </div>
                 ) : (
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                     {filteredActivities.map((act) => (
                       <ActivityCard
                         key={act.id}
@@ -429,7 +429,7 @@ function ClubCard({
   const linkedCount = activities.filter((a) => a.clubId === club.id).length;
 
   return (
-    <article className="group rounded-3xl bg-white border border-slate-200/90 hover:border-[#193E8A]/40 shadow-2xs hover:shadow-hinthar transition-all overflow-hidden flex flex-col">
+    <article className="group rounded-2xl sm:rounded-3xl bg-white border border-slate-200/90 hover:border-[#193E8A]/40 shadow-2xs hover:shadow-hinthar transition-all overflow-hidden flex flex-col">
       <div className="relative h-44 bg-slate-100 overflow-hidden">
         <Image
           src={club.image || "/images/g2.jpg"}
@@ -459,7 +459,7 @@ function ClubCard({
                 images: gallery,
               })
             }
-            className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-full bg-[#0F2759]/85 hover:bg-[#0F2759] px-2.5 py-1 text-[10px] font-bold text-white cursor-pointer"
+            className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 min-h-9 rounded-full bg-[#0F2759]/85 hover:bg-[#0F2759] px-3 py-1.5 text-[10px] font-bold text-white cursor-pointer touch-manipulation"
           >
             <Images className="w-3 h-3 text-[#FFD600]" weight="duotone" />
             <span>
@@ -469,7 +469,7 @@ function ClubCard({
         )}
       </div>
 
-      <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
+      <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-4">
         <div className="space-y-2">
           <div className="flex items-start gap-2.5">
             <div className="w-9 h-9 rounded-xl bg-[#EEF3FC] text-[#193E8A] flex items-center justify-center shrink-0">
@@ -509,7 +509,7 @@ function ClubCard({
             <button
               type="button"
               onClick={onSelectClubForEvents}
-              className="w-full mt-2 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#EEF3FC] hover:bg-[#193E8A] hover:text-white text-[#193E8A] py-1.5 text-[11px] font-bold transition-all cursor-pointer"
+              className="w-full mt-2 min-h-10 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#EEF3FC] hover:bg-[#193E8A] hover:text-white text-[#193E8A] py-2 text-[11px] font-bold transition-all cursor-pointer touch-manipulation"
             >
               <CalendarBlank className="w-3.5 h-3.5" weight="fill" />
               <span>
@@ -541,7 +541,7 @@ function ActivityCard({
   const hostClub = activity.clubId ? clubMap.get(activity.clubId) : null;
 
   return (
-    <article className="group rounded-3xl bg-white border border-slate-200/90 hover:border-[#193E8A]/40 shadow-2xs hover:shadow-hinthar transition-all overflow-hidden flex flex-col">
+    <article className="group rounded-2xl sm:rounded-3xl bg-white border border-slate-200/90 hover:border-[#193E8A]/40 shadow-2xs hover:shadow-hinthar transition-all overflow-hidden flex flex-col">
       <div className="relative h-44 bg-slate-100 overflow-hidden">
         <Image
           src={activity.image || "/images/engineering.avif"}
@@ -590,7 +590,7 @@ function ActivityCard({
         )}
       </div>
 
-      <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
+      <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-4">
         <div className="space-y-1.5">
           <h3 className="text-base font-extrabold text-[#1E232B] leading-snug line-clamp-2">
             {title}

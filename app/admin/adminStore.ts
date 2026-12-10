@@ -1,7 +1,5 @@
 "use client";
 
-/* eslint-disable @typescript-eslint/no-explicit-any -- Normalizers bridge D1/Drizzle and Better Auth records cleanly */
-
 import { parseGalleryUrls } from "@/lib/campuses/images";
 
 export type ApplicationStatus =

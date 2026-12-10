@@ -34,9 +34,9 @@ export default function AnnouncementTicker({
       aria-label="School Announcements"
       className="bg-[#0F2759] text-white border-b border-white/10"
     >
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-3 text-xs">
-        <div className="flex items-center gap-2.5 min-w-0 flex-1">
-          <span className="inline-flex items-center gap-1 rounded-full bg-[#FFD600] px-2.5 py-0.5 text-[10px] font-extrabold text-[#162033] shrink-0">
+      <div className="max-w-[1280px] mx-auto px-3 sm:px-6 lg:px-8 py-1.5 sm:py-2 flex items-center justify-between gap-2 sm:gap-3 text-xs">
+        <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
+          <span className="inline-flex items-center gap-1 rounded-full bg-[#FFD600] px-2 sm:px-2.5 py-0.5 text-[10px] font-extrabold text-[#162033] shrink-0">
             <Megaphone className="w-3 h-3" weight="fill" />
             <span>{locale === "my" ? "ကြေညာချက်" : "NOTICE"}</span>
           </span>
@@ -44,13 +44,13 @@ export default function AnnouncementTicker({
           {active.href ? (
             <Link
               href={active.href}
-              className="truncate font-medium text-slate-100 hover:text-[#FFD600] transition-colors inline-flex items-center gap-1.5 min-w-0"
+              className="min-h-7 truncate font-medium text-slate-100 hover:text-[#FFD600] transition-colors inline-flex items-center gap-1.5 min-w-0"
             >
               <span className="truncate">{text}</span>
               <ArrowRight className="w-3.5 h-3.5 text-[#FFD600] shrink-0" weight="bold" />
             </Link>
           ) : (
-            <p className="truncate font-medium text-slate-100">{text}</p>
+            <p className="min-h-7 flex items-center truncate font-medium text-slate-100">{text}</p>
           )}
         </div>
 

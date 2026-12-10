@@ -68,7 +68,7 @@ function buildBody(payload: EmailPayload): { subject: string; html: string } {
   const siteUrl = (
     process.env.BETTER_AUTH_URL ||
     process.env.NEXT_PUBLIC_APP_URL ||
-    "https://hinthar.thawyezaw.workers.dev"
+    "https://hinthar.education"
   ).replace(/\/$/, "");
   const applicationId = payload.applicationId || "HIS-APP";
   const grade = payload.grade || "Pearson Edexcel Track";

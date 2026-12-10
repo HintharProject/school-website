@@ -36,6 +36,11 @@ const nextConfig: NextConfig = {
   experimental: {
     serverActions: {
       bodySizeLimit: "10mb",
+      allowedOrigins: [
+        "hinthar.education",
+        "www.hinthar.education",
+        "hinthar.thawyezaw.workers.dev",
+      ],
     },
   },
   images: {

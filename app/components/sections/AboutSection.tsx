@@ -44,14 +44,14 @@ export default function AboutSection({
   return (
     <section
       id="about"
-      className="py-16 sm:py-24 bg-[#F8FAFC] scroll-mt-20 border-b border-slate-200/70"
+      className="py-12 sm:py-20 lg:py-24 bg-[#F8FAFC] scroll-mt-20 border-b border-slate-200/70"
     >
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-14 items-center">
           {/* Principal Portrait & Message Card */}
           <div className="lg:col-span-5">
-            <div className="rounded-3xl bg-white border border-slate-200/90 shadow-hinthar overflow-hidden">
-              <div className="relative aspect-[4/4] sm:aspect-[5/4] bg-gradient-to-b from-[#EEF3FC] to-slate-100">
+            <div className="rounded-2xl sm:rounded-3xl bg-white border border-slate-200/90 shadow-hinthar overflow-hidden">
+              <div className="relative aspect-[4/3] sm:aspect-[5/4] bg-gradient-to-b from-[#EEF3FC] to-slate-100">
                 <Image
                   src={portraitSrc}
                   alt={about.principalName}
@@ -62,7 +62,7 @@ export default function AboutSection({
                 />
               </div>
 
-              <div className="p-6 sm:p-7 space-y-4">
+              <div className="p-4 sm:p-6 lg:p-7 space-y-3 sm:space-y-4">
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <h3 className="text-lg sm:text-xl font-extrabold text-[#1E232B]">
@@ -102,11 +102,13 @@ export default function AboutSection({
             </div>
 
             {about.stats?.length > 0 && (
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3.5 pt-2">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3.5 pt-2">
                 {about.stats.map((stat, idx) => (
                   <div
                     key={`${stat.value}-${idx}`}
-                    className="rounded-2xl bg-white border border-slate-200/90 px-4 py-3.5"
+                    className={`rounded-2xl bg-white border border-slate-200/90 px-3.5 py-3 sm:px-4 sm:py-3.5 ${
+                      about.stats.length % 2 === 1 ? "last:col-span-2 sm:last:col-span-1" : ""
+                    }`}
                   >
                     <p className="text-lg sm:text-xl font-extrabold text-[#193E8A]">
                       {locField(locale, stat.value, stat.valueMy)}
@@ -122,7 +124,7 @@ export default function AboutSection({
             <div className="pt-2">
               <Link
                 href="/campuses"
-                className="inline-flex items-center gap-2 text-sm font-extrabold text-[#193E8A] hover:text-[#2352B0] group"
+                className="inline-flex items-center gap-2 min-h-11 text-sm font-extrabold text-[#193E8A] hover:text-[#2352B0] group"
               >
                 <span>{cta}</span>
                 <ArrowRight

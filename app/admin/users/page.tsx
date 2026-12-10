@@ -3,7 +3,6 @@
 import { useState, useEffect } from "react";
 import {
   UserProfile,
-  UserRole,
   HIERARCHICAL_CAMPUS_OPTIONS,
   formatCampusBadge,
   FALLBACK_GUEST_USER,
@@ -19,8 +18,6 @@ import {
   Trash,
   Copy,
   EnvelopeOpen,
-  X,
-  WarningCircle,
 } from "@phosphor-icons/react";
 
 import {
@@ -37,7 +34,7 @@ export default function AdminUsersPage() {
   const [pendingInvites, setPendingInvites] = useState<any[]>([]);
   const [currentUser, setCurrentUser] = useState<UserProfile>(FALLBACK_GUEST_USER);
   const [selectedRoleFilter, setSelectedRoleFilter] = useState<string>("all");
-  const [selectedCampusFilter, setSelectedCampusFilter] = useState<string>("All");
+  const [selectedCampusFilter] = useState<string>("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 

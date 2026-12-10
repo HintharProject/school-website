@@ -73,11 +73,11 @@ export default function ClassesSection({
   return (
     <section
       id="classes"
-      className="py-16 sm:py-24 bg-white scroll-mt-20 border-b border-slate-100"
+      className="py-12 sm:py-20 lg:py-24 bg-white scroll-mt-20 border-b border-slate-100"
     >
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header + Region Filter */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 mb-8 sm:mb-12">
           <div className="max-w-2xl space-y-3">
             <span className="inline-flex items-center gap-2 rounded-full bg-[#EEF3FC] px-3.5 py-1.5 text-xs font-extrabold text-[#193E8A] uppercase tracking-wider">
               <GraduationCap className="w-4 h-4" weight="duotone" />
@@ -109,7 +109,7 @@ export default function ClassesSection({
           <div
             role="tablist"
             aria-label="Filter academic pathways by campus"
-            className="inline-flex flex-wrap items-center gap-1 rounded-2xl bg-slate-100 p-1 border border-slate-200 self-start"
+            className="w-full sm:w-auto flex overflow-x-auto no-scrollbar sm:inline-flex items-center gap-1 rounded-2xl bg-slate-100 p-1 border border-slate-200 self-start"
           >
             {(
               [
@@ -126,7 +126,7 @@ export default function ClassesSection({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setRegionFilter(key)}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                  className={`flex-1 sm:flex-initial whitespace-nowrap shrink-0 min-h-10 px-3 sm:px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer touch-manipulation ${
                     active
                       ? "bg-[#193E8A] text-white shadow-xs"
                       : "text-slate-600 hover:text-[#193E8A]"
@@ -140,7 +140,7 @@ export default function ClassesSection({
         </div>
 
         {/* Pearson Pathway Cards Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-7">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-7">
           {filteredPrograms.map((program) => {
             const name = locField(locale, program.nameEn, program.nameMy);
             const badge = locField(
@@ -168,10 +168,10 @@ export default function ClassesSection({
             return (
               <article
                 key={program.id}
-                className="group flex flex-col rounded-3xl bg-white border border-slate-200/90 hover:border-[#193E8A]/40 shadow-xs hover:shadow-hinthar transition-all overflow-hidden"
+                className="group flex flex-col rounded-2xl sm:rounded-3xl bg-white border border-slate-200/90 hover:border-[#193E8A]/40 shadow-xs hover:shadow-hinthar transition-all overflow-hidden"
               >
                 {/* Card Visual Header */}
-                <div className="relative h-48 bg-slate-100 overflow-hidden">
+                <div className="relative h-44 sm:h-48 bg-slate-100 overflow-hidden">
                   <Image
                     src={imgSrc}
                     alt={name}
@@ -204,7 +204,7 @@ export default function ClassesSection({
                 </div>
 
                 {/* Card Body */}
-                <div className="flex-1 p-6 flex flex-col justify-between space-y-6">
+                <div className="flex-1 p-4 sm:p-6 flex flex-col justify-between space-y-4 sm:space-y-6">
                   <div className="space-y-4">
                     <div>
                       <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#193E8A]">
@@ -259,11 +259,11 @@ export default function ClassesSection({
                   </div>
 
                   {/* Card Actions */}
-                  <div className="pt-4 border-t border-slate-100 flex items-center gap-2.5">
+                  <div className="pt-3.5 sm:pt-4 border-t border-slate-100 flex flex-col min-[380px]:flex-row items-stretch min-[380px]:items-center gap-2 sm:gap-2.5">
                     <button
                       type="button"
                       onClick={() => setSelectedProgram(program)}
-                      className="flex-1 inline-flex items-center justify-center gap-1.5 min-h-11 px-4 py-2.5 rounded-xl bg-[#EEF3FC] hover:bg-[#193E8A] text-[#193E8A] hover:text-white text-xs font-extrabold transition-colors cursor-pointer"
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 min-h-11 px-4 py-2.5 rounded-xl bg-[#EEF3FC] hover:bg-[#193E8A] text-[#193E8A] hover:text-white text-xs font-extrabold transition-colors cursor-pointer touch-manipulation"
                     >
                       <BookOpenText className="w-4 h-4 shrink-0" weight="bold" />
                       <span>{t("common.viewDetails")}</span>
@@ -271,7 +271,7 @@ export default function ClassesSection({
 
                     <Link
                       href={`/admission?program=${encodeURIComponent(program.id)}`}
-                      className="inline-flex items-center justify-center gap-1 min-h-11 px-4 py-2.5 rounded-xl bg-[#FFD600] hover:bg-[#ECC300] text-[#162033] text-xs font-extrabold transition-colors shrink-0"
+                      className="inline-flex items-center justify-center gap-1 min-h-11 px-4 py-2.5 rounded-xl bg-[#FFD600] hover:bg-[#ECC300] text-[#162033] text-xs font-extrabold transition-colors shrink-0 touch-manipulation"
                     >
                       <span>{t("nav.applyNow")}</span>
                       <ArrowRight className="w-3.5 h-3.5" weight="bold" />
@@ -284,10 +284,10 @@ export default function ClassesSection({
         </div>
 
         {/* Academic Pathway Guidance Banner */}
-        <div className="mt-12 rounded-3xl bg-gradient-royal text-white p-6 sm:p-8 lg:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-hinthar">
-          <div className="flex items-start gap-4 max-w-2xl">
-            <div className="w-12 h-12 rounded-2xl bg-[#FFD600] text-[#162033] flex items-center justify-center shrink-0">
-              <ChatsCircle className="w-6 h-6" weight="fill" />
+        <div className="mt-8 sm:mt-12 rounded-2xl sm:rounded-3xl bg-gradient-royal text-white p-5 sm:p-8 lg:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 sm:gap-6 shadow-hinthar">
+          <div className="flex items-start gap-3.5 sm:gap-4 max-w-2xl">
+            <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[#FFD600] text-[#162033] flex items-center justify-center shrink-0">
+              <ChatsCircle className="w-5 h-5 sm:w-6 sm:h-6" weight="fill" />
             </div>
             <div className="space-y-1.5">
               <h3 className="text-lg sm:text-xl font-extrabold text-white">
@@ -309,7 +309,7 @@ export default function ClassesSection({
 
           <Link
             href="/admission"
-            className="inline-flex items-center gap-2 min-h-12 px-6 py-3 rounded-full bg-[#FFD600] hover:bg-[#ECC300] text-[#162033] text-xs sm:text-sm font-extrabold shadow-gold transition-all shrink-0"
+            className="w-full md:w-auto inline-flex items-center justify-center gap-2 min-h-12 px-6 py-3 rounded-full bg-[#FFD600] hover:bg-[#ECC300] text-[#162033] text-xs sm:text-sm font-extrabold shadow-gold transition-all shrink-0 touch-manipulation"
           >
             <span>
               {locField(locale, sections.guidanceCtaEn, sections.guidanceCtaMy)}
@@ -322,7 +322,7 @@ export default function ClassesSection({
       {/* Syllabus & Subjects Modal */}
       {selectedProgram && (
         <div
-          className="fixed inset-0 z-[200] flex items-center justify-center bg-[#0F2759]/55 backdrop-blur-xs p-3 sm:p-6 animate-fade-in"
+          className="fixed inset-0 z-[200] flex items-end sm:items-center justify-center bg-[#0F2759]/55 backdrop-blur-xs p-0 sm:p-6 animate-fade-in"
           onClick={(e) => {
             if (e.target === e.currentTarget) setSelectedProgram(null);
           }}
@@ -331,11 +331,11 @@ export default function ClassesSection({
           aria-label={selectedProgram.nameEn}
         >
           <div
-            className="relative flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl bg-white shadow-2xl border border-slate-200"
+            className="relative flex max-h-[92dvh] sm:max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-t-3xl sm:rounded-3xl bg-white shadow-2xl border border-slate-200"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
-            <div className="flex items-start justify-between gap-4 border-b border-slate-200 px-6 py-5 bg-[#F8FAFC]">
+            <div className="flex items-start justify-between gap-3 sm:gap-4 border-b border-slate-200 px-4 py-4 sm:px-6 sm:py-5 bg-[#F8FAFC]">
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="inline-flex items-center rounded-full bg-[#FFD600] px-3 py-0.5 text-[11px] font-extrabold text-[#162033]">
@@ -355,7 +355,7 @@ export default function ClassesSection({
                     </span>
                   )}
                 </div>
-                <h3 className="text-xl sm:text-2xl font-extrabold text-[#1E232B]">
+                <h3 className="text-lg sm:text-2xl font-extrabold text-[#1E232B]">
                   {locField(
                     locale,
                     selectedProgram.nameEn,
@@ -375,7 +375,7 @@ export default function ClassesSection({
             </div>
 
             {/* Modal Body */}
-            <div className="overflow-y-auto p-6 space-y-6">
+            <div className="overflow-y-auto overscroll-contain p-4 sm:p-6 space-y-5 sm:space-y-6">
               {/* Metadata Strip */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {selectedProgram.duration && (
@@ -496,18 +496,18 @@ export default function ClassesSection({
             </div>
 
             {/* Modal Footer */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 px-6 py-4 bg-[#F8FAFC]">
+            <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-2.5 sm:gap-3 border-t border-slate-200 px-4 py-3.5 sm:px-6 sm:py-4 pb-[max(0.875rem,env(safe-area-inset-bottom))] bg-[#F8FAFC]">
               <button
                 type="button"
                 onClick={() => setSelectedProgram(null)}
-                className="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center min-h-11 px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer touch-manipulation"
               >
                 {t("common.close")}
               </button>
               <Link
                 href={`/admission?program=${encodeURIComponent(selectedProgram.id)}`}
                 onClick={() => setSelectedProgram(null)}
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#FFD600] hover:bg-[#ECC300] text-[#162033] text-xs sm:text-sm font-extrabold shadow-xs transition-all"
+                className="inline-flex items-center justify-center gap-2 min-h-11 px-6 py-2.5 rounded-full bg-[#FFD600] hover:bg-[#ECC300] text-[#162033] text-xs sm:text-sm font-extrabold shadow-xs transition-all touch-manipulation"
               >
                 <span>{t("common.applyProgram")}</span>
                 <ArrowRight className="w-4 h-4" weight="bold" />

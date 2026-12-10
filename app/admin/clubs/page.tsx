@@ -68,11 +68,10 @@ export default function AdminClubsPage() {
   const [clubs, setClubs] = useState<ClubItem[]>([]);
   const [activities, setActivities] = useState<ActivityItem[]>([]);
   const [currentUser, setCurrentUser] = useState<UserProfile>(FALLBACK_GUEST_USER);
-  const [isLoaded, setIsLoaded] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   // Filters & Search
-  const [activeCategory, setActiveCategory] = useState<string>("All");
+  const [activeCategory] = useState<string>("All");
   const [searchQuery, setSearchQuery] = useState("");
 
   // Modals state - Clubs
@@ -152,8 +151,6 @@ export default function AdminClubsPage() {
       setActivities(actsData.map(mapActivityRecord));
     } catch (err) {
       console.warn("Failed to load clubs/activities:", err);
-    } finally {
-      setIsLoaded(true);
     }
   };
 

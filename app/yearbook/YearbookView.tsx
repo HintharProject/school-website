@@ -79,8 +79,8 @@ export default function YearbookView({
   return (
     <>
       {/* Streamlined Compact Page Hero */}
-      <section className="bg-gradient-to-b from-[#EEF3FC]/75 to-white pt-6 pb-6 sm:pt-8 sm:pb-8 border-b border-slate-200/70">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+      <section className="bg-gradient-to-b from-[#EEF3FC]/75 to-white pt-5 pb-5 sm:pt-8 sm:pb-8 border-b border-slate-200/70">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-3.5 sm:space-y-4">
           <div className="max-w-3xl space-y-2.5">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#193E8A]/15 px-3 py-1 text-[11px] font-extrabold text-[#193E8A] uppercase tracking-wider shadow-2xs">
               <GraduationCap className="w-3.5 h-3.5" weight="duotone" />
@@ -103,10 +103,10 @@ export default function YearbookView({
           </div>
 
           {/* Filter & Search Bar */}
-          <div className="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-2">
+          <div className="pt-1 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 sm:gap-3">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2">
               {/* Region Filter */}
-              <div className="inline-flex items-center rounded-2xl bg-slate-100 p-1 border border-slate-200">
+              <div className="w-full sm:w-auto flex overflow-x-auto no-scrollbar sm:inline-flex items-center rounded-2xl bg-slate-100 p-1 border border-slate-200">
                 {(
                   [
                     ["all", t("yearbook.allRegions")],
@@ -123,7 +123,7 @@ export default function YearbookView({
                         setRegion(key);
                         setBatchId("all");
                       }}
-                      className={`px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer ${
+                      className={`flex-1 sm:flex-initial justify-center whitespace-nowrap shrink-0 min-h-10 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer touch-manipulation ${
                         active
                           ? "bg-[#193E8A] text-white shadow-2xs"
                           : "text-slate-600 hover:text-[#193E8A]"
@@ -140,7 +140,7 @@ export default function YearbookView({
                 aria-label="Select graduation batch"
                 value={effectiveBatchId}
                 onChange={(e) => setBatchId(e.target.value)}
-                className="min-h-9 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-[#1E232B] focus:border-[#193E8A] outline-none cursor-pointer"
+                className="w-full sm:w-auto min-h-11 rounded-xl border border-slate-200 bg-white px-3 py-2 text-base sm:text-xs font-bold text-[#1E232B] focus:border-[#193E8A] outline-none cursor-pointer"
               >
                 <option value="all">{t("yearbook.allBatches")}</option>
                 {availableBatches.map((b) => (
@@ -152,9 +152,9 @@ export default function YearbookView({
             </div>
 
             {/* Search Input */}
-            <div className="relative w-full sm:w-72">
+            <div className="relative w-full lg:w-72">
               <MagnifyingGlass
-                className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
                 weight="bold"
               />
               <input
@@ -162,7 +162,7 @@ export default function YearbookView({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={t("yearbook.searchPlaceholder")}
-                className="w-full min-h-9 pl-9 pr-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs text-[#1E232B] placeholder:text-slate-400 focus:border-[#193E8A] outline-none"
+                className="w-full min-h-11 pl-9 pr-3 py-2 rounded-xl border border-slate-200 bg-white text-base sm:text-xs text-[#1E232B] placeholder:text-slate-400 focus:border-[#193E8A] outline-none"
               />
             </div>
           </div>
@@ -170,7 +170,7 @@ export default function YearbookView({
       </section>
 
       {/* Student Yearbook Grid */}
-      <section className="py-6 sm:py-8 bg-white">
+      <section className="py-5 sm:py-8 bg-white">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
           {filteredEntries.length === 0 ? (
             <div className="rounded-2xl bg-[#F8FAFC] border border-slate-200 p-10 text-center space-y-2">
@@ -183,7 +183,7 @@ export default function YearbookView({
               </p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
               {filteredEntries.map((entry) => {
                 const role = locField(locale, entry.role, entry.roleMy);
                 const quote = locField(locale, entry.quote, entry.quoteMy);
@@ -198,10 +198,10 @@ export default function YearbookView({
                 return (
                   <article
                     key={entry.id}
-                    className="group rounded-3xl bg-white border border-slate-200/90 hover:border-[#193E8A]/40 shadow-2xs hover:shadow-hinthar transition-all overflow-hidden flex flex-col"
+                    className="group rounded-2xl sm:rounded-3xl bg-white border border-slate-200/90 hover:border-[#193E8A]/40 shadow-2xs hover:shadow-hinthar transition-all overflow-hidden flex flex-col"
                   >
                     {/* Scholar Portrait */}
-                    <div className="relative aspect-[16/11] bg-slate-100 overflow-hidden">
+                    <div className="relative aspect-[4/3] sm:aspect-[16/11] bg-slate-100 overflow-hidden">
                       <Image
                         src={entry.image || "/images/g5.jpg"}
                         alt={entry.name}

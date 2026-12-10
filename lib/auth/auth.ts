@@ -77,6 +77,8 @@ export async function getAuth(explicitDb?: D1Database) {
       "http://127.0.0.1:3000",
       "http://127.0.0.1:8787",
       "http://127.0.0.1:3001",
+      "https://hinthar.education",
+      "https://www.hinthar.education",
       "https://hinthar.thawyezaw.workers.dev",
       process.env.NEXT_PUBLIC_APP_URL || "",
       process.env.BETTER_AUTH_URL || "",

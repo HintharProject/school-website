@@ -60,12 +60,12 @@ export default function FooterSection({
   return (
     <footer
       id="contact"
-      className="bg-[#0F2759] text-white pt-16 pb-10 relative overflow-hidden"
+      className="bg-[#0F2759] text-white pt-12 pb-8 sm:pt-16 sm:pb-10 relative overflow-hidden"
     >
       {/* Top Gold-Cobalt Identity Rule */}
       <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#193E8A] via-[#FFD600] to-[#193E8A]" />
 
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 lg:gap-12">
         {/* Col 1: Brand Identity */}
         <div className="md:col-span-5 space-y-5">
           <div className="flex items-center gap-3.5">
@@ -99,7 +99,7 @@ export default function FooterSection({
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.label}
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/10 hover:bg-[#FFD600] text-white hover:text-[#162033] text-xs font-bold transition-colors"
+                  className="inline-flex items-center gap-2 min-h-10 px-3.5 py-2 rounded-full bg-white/10 hover:bg-[#FFD600] text-white hover:text-[#162033] text-xs font-bold transition-colors touch-manipulation"
                 >
                   <SocialIcon platform={social.platform} />
                   <span>{social.label}</span>
@@ -114,11 +114,11 @@ export default function FooterSection({
           <h4 className="text-xs font-extrabold text-[#FFD600] uppercase tracking-wider">
             {t("footer.navigation")}
           </h4>
-          <ul className="space-y-2.5 text-sm text-slate-200">
+          <ul className="grid grid-cols-2 gap-x-4 gap-y-2 md:block md:space-y-2.5 text-sm text-slate-200">
             <li>
               <Link
                 href="/"
-                className="hover:text-[#FFD600] transition-colors inline-flex items-center gap-1"
+                className="hover:text-[#FFD600] transition-colors inline-flex items-center gap-1 py-1"
               >
                 {t("nav.home")}
               </Link>
@@ -126,7 +126,7 @@ export default function FooterSection({
             <li>
               <Link
                 href="/#classes"
-                className="hover:text-[#FFD600] transition-colors inline-flex items-center gap-1"
+                className="hover:text-[#FFD600] transition-colors inline-flex items-center gap-1 py-1"
               >
                 {t("footer.academicPathways")}
               </Link>
@@ -134,7 +134,7 @@ export default function FooterSection({
             <li>
               <Link
                 href="/campuses"
-                className="hover:text-[#FFD600] transition-colors inline-flex items-center gap-1"
+                className="hover:text-[#FFD600] transition-colors inline-flex items-center gap-1 py-1"
               >
                 {t("nav.campuses")}
               </Link>
@@ -142,7 +142,7 @@ export default function FooterSection({
             <li>
               <Link
                 href="/yearbook"
-                className="hover:text-[#FFD600] transition-colors inline-flex items-center gap-1"
+                className="hover:text-[#FFD600] transition-colors inline-flex items-center gap-1 py-1"
               >
                 {t("nav.yearbook")}
               </Link>
@@ -150,7 +150,7 @@ export default function FooterSection({
             <li>
               <Link
                 href="/clubs"
-                className="hover:text-[#FFD600] transition-colors inline-flex items-center gap-1"
+                className="hover:text-[#FFD600] transition-colors inline-flex items-center gap-1 py-1"
               >
                 {t("nav.clubs")}
               </Link>
@@ -158,16 +158,16 @@ export default function FooterSection({
             <li>
               <Link
                 href="/admission"
-                className="hover:text-[#FFD600] transition-colors inline-flex items-center gap-1 font-semibold text-white"
+                className="hover:text-[#FFD600] transition-colors inline-flex items-center gap-1 py-1 font-semibold text-white"
               >
                 {t("nav.admissions")}
                 <ArrowUpRight className="w-3.5 h-3.5 text-[#FFD600]" weight="bold" />
               </Link>
             </li>
-            <li>
+            <li className="col-span-2 md:col-span-1">
               <Link
                 href="/admission?tab=track"
-                className="hover:text-[#FFD600] transition-colors inline-flex items-center gap-1 text-slate-300"
+                className="hover:text-[#FFD600] transition-colors inline-flex items-center gap-1 py-1 text-slate-300"
               >
                 {t("footer.trackApplication")}
               </Link>
@@ -235,7 +235,7 @@ export default function FooterSection({
       </div>
 
       {/* Bottom Copyright & Admin/Contributor Portal Link */}
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 mt-9 sm:mt-12 pt-5 sm:pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-xs text-slate-400 text-center sm:text-left">
         <p>
           © {new Date().getFullYear()} {brand.schoolName}. {copyrightText}
         </p>

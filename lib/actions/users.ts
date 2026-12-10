@@ -123,7 +123,7 @@ export async function inviteUserAction(data: unknown) {
   if (!baseUrl) {
     baseUrl =
       process.env.BETTER_AUTH_URL?.replace(/\/+$/, "") ||
-      "https://hinthar.thawyezaw.workers.dev";
+      "https://hinthar.education";
   }
 
   const inviteUrl = `${baseUrl}/admin/login?inviteToken=${token}&email=${encodeURIComponent(cleanEmail)}`;

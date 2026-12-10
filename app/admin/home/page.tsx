@@ -10,7 +10,6 @@ import {
   Phone,
   GraduationCap,
   FloppyDisk,
-  ArrowsClockwise,
   Plus,
   Trash,
   CheckCircle,

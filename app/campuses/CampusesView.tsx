@@ -53,8 +53,8 @@ export default function CampusesView({
   return (
     <>
       {/* Streamlined Compact Page Hero */}
-      <section className="bg-gradient-to-b from-[#EEF3FC]/75 to-white pt-6 pb-6 sm:pt-8 sm:pb-8 border-b border-slate-200/70">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+      <section className="bg-gradient-to-b from-[#EEF3FC]/75 to-white pt-5 pb-5 sm:pt-8 sm:pb-8 border-b border-slate-200/70">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-3.5 sm:space-y-4">
           <div className="max-w-3xl space-y-2.5">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#193E8A]/15 px-3 py-1 text-[11px] font-extrabold text-[#193E8A] uppercase tracking-wider shadow-2xs">
               <Buildings className="w-3.5 h-3.5" weight="duotone" />
@@ -80,7 +80,7 @@ export default function CampusesView({
           <div
             role="tablist"
             aria-label="Filter campuses by city"
-            className="pt-1 inline-flex flex-wrap items-center gap-1.5 rounded-2xl bg-slate-100 p-1 border border-slate-200"
+            className="w-full sm:w-auto flex overflow-x-auto no-scrollbar sm:inline-flex items-center gap-1 rounded-2xl bg-slate-100 p-1 border border-slate-200"
           >
             {(
               [
@@ -97,7 +97,7 @@ export default function CampusesView({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setCityFilter(key)}
-                  className={`px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer ${
+                  className={`flex-1 sm:flex-initial shrink-0 whitespace-nowrap min-h-10 px-3 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer touch-manipulation ${
                     active
                       ? "bg-[#193E8A] text-white shadow-xs"
                       : "text-slate-600 hover:text-[#193E8A]"
@@ -112,8 +112,8 @@ export default function CampusesView({
       </section>
 
       {/* Campuses Cards Grid */}
-      <section className="py-6 sm:py-8 bg-white">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-7">
+      <section className="py-5 sm:py-8 bg-white">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 lg:gap-7">
           {visibleCampuses.map((campus) => {
             const name = locField(locale, campus.name, campus.nameMy);
             const tagline = locField(locale, campus.tagline, campus.taglineMy);
@@ -139,10 +139,10 @@ export default function CampusesView({
             return (
               <article
                 key={campus.id}
-                className="rounded-3xl bg-white border border-slate-200/90 shadow-xs hover:shadow-hinthar transition-all overflow-hidden flex flex-col"
+                className="rounded-2xl sm:rounded-3xl bg-white border border-slate-200/90 shadow-xs hover:shadow-hinthar transition-all overflow-hidden flex flex-col"
               >
                 {/* Visual Carousel Header */}
-                <div className="relative h-52 sm:h-56 bg-slate-100">
+                <div className="relative h-48 sm:h-56 bg-slate-100">
                   <ImageCarousel
                     images={allPhotos}
                     alt={name}
@@ -166,7 +166,7 @@ export default function CampusesView({
                           images: allPhotos,
                         })
                       }
-                      className="absolute top-3 right-3 z-10 inline-flex items-center gap-1 rounded-full bg-[#0F2759]/80 hover:bg-[#0F2759] px-3 py-1 text-[11px] font-bold text-white backdrop-blur-xs transition-colors cursor-pointer"
+                      className="absolute top-3 right-3 z-10 inline-flex items-center gap-1 min-h-9 rounded-full bg-[#0F2759]/80 hover:bg-[#0F2759] px-3 py-1.5 text-[11px] font-bold text-white backdrop-blur-xs transition-colors cursor-pointer touch-manipulation"
                     >
                       <Images className="w-3.5 h-3.5 text-[#FFD600]" weight="duotone" />
                       <span>
@@ -177,7 +177,7 @@ export default function CampusesView({
                 </div>
 
                 {/* Campus Content */}
-                <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-5">
+                <div className="p-4 sm:p-6 flex-1 flex flex-col justify-between space-y-4 sm:space-y-5">
                   <div className="space-y-4">
                     <div>
                       <h2 className="text-lg sm:text-xl font-extrabold text-[#1E232B]">
@@ -266,24 +266,24 @@ export default function CampusesView({
                   </div>
 
                   {/* Card Footer CTAs */}
-                  <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2.5">
-                    {campus.mapUrl ? (
+                  <div className="pt-4 border-t border-slate-100 flex flex-col min-[400px]:flex-row items-stretch min-[400px]:items-center justify-between gap-2.5">
+                    {campus.mapUrl && (
                       <a
                         href={campus.mapUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 min-h-10 px-3.5 py-2 rounded-xl border border-slate-200 hover:border-[#193E8A] text-xs font-bold text-[#193E8A] transition-colors"
+                        className="inline-flex items-center justify-center gap-1.5 min-h-11 px-3.5 py-2 rounded-xl border border-slate-200 hover:border-[#193E8A] text-xs font-bold text-[#193E8A] transition-colors touch-manipulation"
                       >
                         <ArrowSquareOut className="w-3.5 h-3.5" weight="bold" />
                         <span>{t("campuses.openMap")}</span>
                       </a>
-                    ) : (
-                      <span />
                     )}
 
                     <Link
                       href={`/admission?region=${encodeURIComponent(campus.city)}`}
-                      className="inline-flex items-center gap-1.5 min-h-10 px-4 py-2 rounded-full bg-[#FFD600] hover:bg-[#ECC300] text-[#162033] text-xs font-extrabold shadow-2xs transition-all"
+                      className={`inline-flex items-center justify-center gap-1.5 min-h-11 px-4 py-2 rounded-full bg-[#FFD600] hover:bg-[#ECC300] text-[#162033] text-xs font-extrabold shadow-2xs transition-all touch-manipulation ${
+                        !campus.mapUrl ? "min-[400px]:ml-auto" : ""
+                      }`}
                     >
                       <span>{t("campuses.applyCampus")}</span>
                       <ArrowRight className="w-3.5 h-3.5" weight="bold" />

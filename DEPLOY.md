@@ -74,18 +74,23 @@ database likely drifted from a partial earlier apply. The migration files are wr
 be idempotent where SQLite allows it. After applying, run `scripts/verify-remote-d1.sql`
 in the D1 console to confirm schema.
 
-## 4. Build & deploy
+## 4. Build, deploy & custom domain routing
 
 ```bash
 npm run deploy              # opennextjs-cloudflare build + deploy
 ```
+
+Production domain [`https://hinthar.education`](https://hinthar.education) is served via **Cloudflare for SaaS (O2O)** from `edtechhackathon.dev` (`hinthar-origin.edtechhackathon.dev` → Worker `hinthar`).
+- `hinthar.education/resources*` remains handled by the separate `hinthar-resources` Worker Route on `hinthar.education`.
+- `www.hinthar.education` redirects `301` to `https://hinthar.education`.
+- Do **not** add a `routes` key to `wrangler.jsonc` so `wrangler deploy` does not overwrite the route exclusions on `edtechhackathon.dev`.
 
 ## 5. First-time administrator bootstrap
 
 After the first deploy (or whenever the remote DB is recreated):
 
 ```bash
-curl -X POST https://hinthar.thawyezaw.workers.dev/api/admin/bootstrap \
+curl -X POST https://hinthar.education/api/admin/bootstrap \
   -H "x-admin-bootstrap-secret: <ADMIN_BOOTSTRAP_SECRET>"
 ```
 

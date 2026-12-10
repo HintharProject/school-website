@@ -1,7 +1,7 @@
 import { headers } from "next/headers";
 import { getAuth } from "./auth";
 import { getDb, users, auditLogs } from "@/lib/db";
-import { eq, and, sql } from "drizzle-orm";
+import { eq, and } from "drizzle-orm";
 
 export interface SessionUser {
   id: string;

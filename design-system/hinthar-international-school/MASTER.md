@@ -4,8 +4,8 @@ Generated and verified with `ui-ux-pro-max` (`Minimalism & Swiss Editorial` + `H
 
 ## 1. Visual Direction
 - **Theme**: Crisp White-First Prestigious British Academy (`#FFFFFF` & `#F8FAFC` surfaces, matching the white interior of `Hinthar_logo.png`).
-- **Hero Pattern**: Split / Framed Editorial Hero on crisp light canvas with Royal Cobalt Blue typography, Luminous Gold CTAs, framed campus/graduation photography, and a sleek Royal Blue Announcement Ticker at the very top.
-- **Density & Rhythm**: Spacious editorial vertical rhythm (`py-16 md:py-24`), `max-w-7xl` (`1280px`) container, consistent `4px`/`8px` spacing scale, `rounded-2xl` / `rounded-3xl` cards with subtle `1px` `#E2E8F0` borders and restrained hover elevation.
+- **Hero Pattern**: Split / Framed Editorial Hero on crisp light canvas with Royal Cobalt Blue typography, Luminous Gold CTAs, framed campus/graduation photography, and a sleek Royal Blue Announcement Ticker at the very top. On mobile (`< lg`), renders photo-first (`16:10`, keeping the bottom caption overlay) above a clean inline credential line, full-width stacked CTA buttons, and a compact 2×2 highlight stat grid.
+- **Density & Rhythm**: Spacious editorial vertical rhythm (`py-12 sm:py-20 lg:py-24`), `max-w-7xl` (`1280px`) container, consistent `4px`/`8px` spacing scale, `rounded-2xl` / `rounded-3xl` cards with subtle `1px` `#E2E8F0` borders, restrained hover elevation, bottom-sheet mobile modals (`pb-safe`), and horizontal swipeable mobile filter rails (`.no-scrollbar`).
 
 ## 2. Color Tokens (`Hinthar_logo.png` & `Logo_var.png`)
 

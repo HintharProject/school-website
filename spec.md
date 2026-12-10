@@ -49,9 +49,9 @@
 - **Muted Slate Ink (`--ink-muted`)**: `#475569`
 
 ### Typography & Iconography
-- **English Display / Headings**: `Outfit` (`600`–`800`), self-hosted via `next/font/google`.
-- **English Body / UI**: `Inter` (`400`–`600`), self-hosted via `next/font/google`.
-- **Myanmar (`my` locale)**: `Noto Sans Myanmar` (`400`–`700`), self-hosted via `next/font/google`, enforcing `line-height: 1.8` and `letter-spacing: 0` so stacked Myanmar diacritics never clip.
+- **English Display / Headings**: `Outfit` (`100`–`900` variable), self-hosted locally in `app/fonts/` via `next/font/local`.
+- **English Body / UI**: `Inter` (`100`–`900` variable), self-hosted locally in `app/fonts/` via `next/font/local`.
+- **Myanmar (`my` locale)**: `Noto Sans Myanmar` (`400`–`700`), self-hosted locally in `app/fonts/` via `next/font/local`, enforcing `line-height: 1.8` and `letter-spacing: 0` so stacked Myanmar diacritics never clip.
 - **Icons**: `@phosphor-icons/react` vector SVGs (`aria-hidden="true"` on decorative icons). External icon fonts (Material Symbols) and structural emojis are strictly prohibited.
 - **Navigation Rule**: Top desktop header uses a single flat horizontal row (`Home`, `Campuses`, `Yearbook`, `Clubs & Activities` + `EN/မြန်မာ` + `Admissions` CTA) with **zero dropdown menus** (`Classes` stays exclusively in the Home `#classes` section, not in the top navbar).
 
@@ -131,7 +131,7 @@
 ## 7. Performance & Caching Architecture
 
 - **Tagged Read Cache (`lib/cache/publicCache.ts`)**: Public read queries use cached loaders (`unstable_cache` + isolate memory cache) tagged by domain (`site-content`, `campuses`, `programs`, `testimonials`, `yearbook`, `clubs`, `activities`). Every Admin mutation calls `invalidatePublicCache(...)` (`revalidateTag` + `revalidatePath`) so public pages load rapidly while reflecting Admin saves immediately.
-- **Zero Render-Blocking Fonts**: Self-hosted `Outfit`, `Inter`, and `Noto Sans Myanmar` via `next/font/google`; zero external Google stylesheet `<link>` tags.
+- **Zero Render-Blocking Fonts**: Self-hosted `Outfit`, `Inter`, and `Noto Sans Myanmar` `.woff2` files in `app/fonts/` loaded via `next/font/local`; zero external Google stylesheet `<link>` tags or build-time Google Fonts fetches.
 - **Optimized Static Media**: Heavy PNGs (`Dr_KMH.png`, `graduation.png`) are replaced in UI components by optimized WebP/AVIF assets (`< 200 KB`).
 
 ---
@@ -181,3 +181,15 @@
     - **Server Action Body Size Limit**: Configured `experimental.serverActions.bodySizeLimit: "10mb"` in `next.config.ts`.
     - **Audit Log Sanitization**: Added automatic truncation and data-URL stripping in `logAudit()` to protect D1 query statement limits.
     - **Resilient Upload API**: Added automatic MIME-type inference from file extensions when browser MIME types are missing, and enabled safe local-dev base64 fallback in `app/api/admin/upload/route.ts` when local R2 bindings are detached.
+- **2026-12-10 (Restored Split/Framed Editorial Hero & 4 Key Highlight Stat Cards)**: Restored [HeroSection.tsx](app/components/sections/HeroSection.tsx) and [globals.css](app/globals.css) to the Split/Framed Editorial Hero (`lg:col-span-7` institutional copy with credential/intake pills, 2-line `<h1>`, subtitle, CTAs, and `trustNote`; `lg:col-span-5` framed `aspect-[4/3] sm:aspect-[5/4]` rounded-3xl graduation photograph with bottom `Pearson Edexcel` badge + `imageCaption`; plus the 4 `rounded-2xl bg-[#F8FAFC]` highlight stat cards below).
+- **2026-12-10 (Self-Hosted Local Fonts & Production Hardening)**:
+  - **Turbopack Font Fix (`next/font/local`)**: Bundled `Inter`, `Outfit` (variable `.woff2`), and `Noto Sans Myanmar` (`400`–`700` `.woff2`) into `app/fonts/` and switched [app/layout.tsx](app/layout.tsx) from `next/font/google` to `next/font/local`, eliminating the Next.js 16.3.1 Turbopack `Module not found: Can't resolve '@vercel/turbopack-next/internal/font/google/font'` (`next/font/google queries have exactly one entry`) error and removing external font network dependencies at build time.
+  - **OpenNext Edge Middleware Compatibility**: Intentionally retained [middleware.ts](middleware.ts) as Edge Middleware for `@opennextjs/cloudflare@1.20.2` compatibility (since Next.js 16 `proxy.ts` emits Node.js middleware which `@opennextjs/cloudflare@1.20.2` rejects during `build:cloudflare`).
+  - **Clean Lint Pass**: Removed all 25 unused imports, unused state setters, and stale ESLint directives across admin, API, and auth helper files.
+- **2026-12-10 (Mobile-First Responsive Upgrade Across All 5 Public Pages)**:
+  - **Shared Shell**: Improved narrow-viewport header balance in [Navbar.tsx](app/components/Navbar.tsx), [AnnouncementTicker.tsx](app/components/sections/AnnouncementTicker.tsx), and [LanguageToggle.tsx](app/components/LanguageToggle.tsx) (`h-14` mobile header, `min-w-0` flexible brand truncation, `env(safe-area-inset-bottom)` drawer footer), plus a compact 2-column link layout and touch targets in [FooterSection.tsx](app/components/sections/FooterSection.tsx).
+  - **Home Page Hero & Sections**: Updated [HeroSection.tsx](app/components/sections/HeroSection.tsx) so mobile (`< lg`) displays the framed graduation photo (`aspect-[16/10]`, bottom overlay caption) first above a clean inline credential line, full-width stacked CTA buttons, and compact 2×2 highlight cards while preserving the desktop Split/Framed layout (`lg:+`); tightened vertical rhythm and touch targets in [AboutSection.tsx](app/components/sections/AboutSection.tsx), [ClassesSection.tsx](app/components/sections/ClassesSection.tsx) (horizontal `.no-scrollbar` tabs + bottom-sheet syllabus modal), [CampusesPreviewSection.tsx](app/components/sections/CampusesPreviewSection.tsx), [TestimonialsSection.tsx](app/components/sections/TestimonialsSection.tsx), and [FaqSection.tsx](app/components/sections/FaqSection.tsx).
+  - **Inner Pages & Media Modals**: Upgraded [CampusesView.tsx](app/campuses/CampusesView.tsx), [YearbookView.tsx](app/yearbook/YearbookView.tsx), [ClubsActivitiesView.tsx](app/clubs/ClubsActivitiesView.tsx), and [AdmissionPortalView.tsx](app/admission/AdmissionPortalView.tsx) with `.no-scrollbar` horizontal filter rails (defined in [globals.css](app/globals.css)), 44px+ stacked/grid touch targets, `text-base sm:text-sm` inputs (preventing iOS Safari focus zoom), full-width mobile wizard actions, bottom-sheet modals, 40px carousel controls in [ImageCarousel.tsx](app/components/ImageCarousel.tsx), and touch-swipe navigation in [CampusGalleryModal.tsx](app/components/CampusGalleryModal.tsx).
+- **2026-12-10 (Custom Domain Cutover to `https://hinthar.education`)**:
+  - **Codebase & Auth Configuration**: Updated `BETTER_AUTH_URL` in [wrangler.jsonc](wrangler.jsonc), `experimental.serverActions.allowedOrigins` in [next.config.ts](next.config.ts), `trustedOrigins` in [lib/auth/auth.ts](lib/auth/auth.ts), `metadataBase` in [app/layout.tsx](app/layout.tsx), and URL fallbacks in [lib/actions/users.ts](lib/actions/users.ts), [lib/email/email.ts](lib/email/email.ts), and [DEPLOY.md](DEPLOY.md) to `https://hinthar.education`.
+  - **Cloudflare for SaaS O2O Routing**: Connected `hinthar.education` to the `hinthar` Worker via Cloudflare for SaaS (`hinthar-origin.edtechhackathon.dev` fallback origin + `hinthar-origin.edtechhackathon.dev/*` Worker Route) while keeping `edtechhackathon.dev`, `hinthar.education/resources*` (`hinthar-resources`), and all Google Workspace MX/TXT/CNAME records intact, and configuring `www.hinthar.education` → `https://hinthar.education` `301` redirect.

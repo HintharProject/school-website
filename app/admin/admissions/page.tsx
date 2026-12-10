@@ -24,11 +24,9 @@ import type { AdmissionsConfigContent } from "@/lib/content/defaults";
 import { DEFAULT_ADMISSIONS_CONFIG } from "@/lib/content/defaults";
 import {
   CheckCircle,
-  GraduationCap,
   DownloadSimple,
   Users,
   Sliders,
-  FolderSimple,
   ClockCountdown,
   CalendarCheck,
   SealCheck,
@@ -39,8 +37,6 @@ import {
   X,
   Plus,
   FileText,
-  User,
-  AddressBook,
   Paperclip,
   Lock,
   ArrowSquareOut,
@@ -63,7 +59,6 @@ export default function AdminAdmissionsPage() {
   const [activeTab, setActiveTab] = useState<"pipeline" | "settings">("pipeline");
   const [applications, setApplications] = useState<AdmissionApplication[]>([]);
   const [config, setConfig] = useState<AdmissionsConfigContent>(DEFAULT_ADMISSIONS_CONFIG);
-  const [isLoading, setIsLoading] = useState(true);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
@@ -97,8 +92,6 @@ export default function AdminAdmissionsPage() {
       if (configData) setConfig(configData);
     } catch (err) {
       console.warn("Failed to load admissions data:", err);
-    } finally {
-      setIsLoading(false);
     }
   };
 

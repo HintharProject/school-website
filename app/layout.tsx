@@ -1,33 +1,55 @@
 import type { Metadata } from "next";
-import { Inter, Outfit, Noto_Sans_Myanmar } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { getServerLocale } from "@/lib/i18n/serverLocale";
 import { LocaleProvider } from "@/lib/i18n/LocaleProvider";
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+const inter = localFont({
+  src: "./fonts/inter-latin-wght-normal.woff2",
+  weight: "100 900",
+  style: "normal",
   variable: "--font-inter",
   display: "swap",
 });
 
-const outfit = Outfit({
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+const outfit = localFont({
+  src: "./fonts/outfit-latin-wght-normal.woff2",
+  weight: "100 900",
+  style: "normal",
   variable: "--font-outfit",
   display: "swap",
 });
 
-const notoMyanmar = Noto_Sans_Myanmar({
-  subsets: ["myanmar"],
-  weight: ["400", "500", "600", "700"],
+const notoMyanmar = localFont({
+  src: [
+    {
+      path: "./fonts/noto-sans-myanmar-myanmar-400-normal.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/noto-sans-myanmar-myanmar-500-normal.woff2",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "./fonts/noto-sans-myanmar-myanmar-600-normal.woff2",
+      weight: "600",
+      style: "normal",
+    },
+    {
+      path: "./fonts/noto-sans-myanmar-myanmar-700-normal.woff2",
+      weight: "700",
+      style: "normal",
+    },
+  ],
   variable: "--font-myanmar",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_APP_URL || "https://hinthar.thawyezaw.workers.dev"
+    process.env.NEXT_PUBLIC_APP_URL || "https://hinthar.education"
   ),
   title: {
     default: "Hinthar International School | Pearson Edexcel Centre",

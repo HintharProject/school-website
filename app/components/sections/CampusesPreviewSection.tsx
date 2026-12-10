@@ -22,9 +22,9 @@ export default function CampusesPreviewSection({
   if (!campuses || campuses.length === 0) return null;
 
   return (
-    <section className="py-16 sm:py-24 bg-[#F8FAFC] border-b border-slate-200/70">
+    <section className="py-12 sm:py-20 lg:py-24 bg-[#F8FAFC] border-b border-slate-200/70">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:gap-6 mb-8 sm:mb-12">
           <div className="max-w-2xl space-y-3">
             <span className="inline-flex items-center gap-2 rounded-full bg-[#EEF3FC] px-3.5 py-1.5 text-xs font-extrabold text-[#193E8A] uppercase tracking-wider">
               <Buildings className="w-4 h-4" weight="duotone" />
@@ -54,14 +54,14 @@ export default function CampusesPreviewSection({
 
           <Link
             href="/campuses"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-slate-200 hover:border-[#193E8A] text-xs font-extrabold text-[#193E8A] shadow-2xs transition-all self-start"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-11 px-5 py-2.5 rounded-full bg-white border border-slate-200 hover:border-[#193E8A] text-xs font-extrabold text-[#193E8A] shadow-2xs transition-all self-start touch-manipulation"
           >
             <span>{t("common.viewAllCampuses")}</span>
             <ArrowRight className="w-4 h-4" weight="bold" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
           {campuses.slice(0, 4).map((campus) => {
             const name = locField(locale, campus.name, campus.nameMy);
             const tagline = locField(locale, campus.tagline, campus.taglineMy);
@@ -79,7 +79,7 @@ export default function CampusesPreviewSection({
               <Link
                 key={campus.id}
                 href="/campuses"
-                className="group rounded-3xl bg-white border border-slate-200/90 hover:border-[#193E8A]/40 overflow-hidden shadow-2xs hover:shadow-hinthar transition-all flex flex-col"
+                className="group rounded-2xl sm:rounded-3xl bg-white border border-slate-200/90 hover:border-[#193E8A]/40 overflow-hidden shadow-2xs hover:shadow-hinthar transition-all flex flex-col"
               >
                 <div className="relative h-44 bg-slate-100 overflow-hidden">
                   <Image
@@ -96,7 +96,7 @@ export default function CampusesPreviewSection({
                   </span>
                 </div>
 
-                <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
+                <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-3.5 sm:space-y-4">
                   <div className="space-y-1.5">
                     <h3 className="text-base font-extrabold text-[#1E232B] group-hover:text-[#193E8A] transition-colors">
                       {name}

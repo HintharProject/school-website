@@ -25,7 +25,7 @@ import {
   type AdmissionStatusView,
 } from "@/lib/actions/admissions";
 import { useLocale, useT } from "@/lib/i18n/useT";
-import { locField, locList } from "@/lib/i18n/loc";
+import { locField } from "@/lib/i18n/loc";
 
 type DocSlotType = "identity" | "report" | "photo";
 
@@ -287,7 +287,7 @@ export default function AdmissionPortalView({
   return (
     <>
       {/* Clean Page Hero + Segmented Switcher */}
-      <section className="bg-gradient-to-b from-[#EEF3FC]/75 to-white pt-6 pb-6 sm:pt-8 sm:pb-8 border-b border-slate-200/70">
+      <section className="bg-gradient-to-b from-[#EEF3FC]/75 to-white pt-5 pb-5 sm:pt-8 sm:pb-8 border-b border-slate-200/70">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3.5">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#193E8A]/15 px-3 py-1 text-[11px] font-extrabold text-[#193E8A] uppercase tracking-wider shadow-2xs">
             <GraduationCap className="w-4 h-4" weight="duotone" />
@@ -304,42 +304,42 @@ export default function AdmissionPortalView({
           </p>
 
           {/* Segmented Tab Switcher */}
-          <div className="pt-1 inline-flex items-center rounded-2xl bg-slate-100 p-1 border border-slate-200">
+          <div className="pt-1 w-full sm:w-auto grid grid-cols-2 sm:inline-flex items-center rounded-2xl bg-slate-100 p-1 border border-slate-200">
             <button
               type="button"
               onClick={() => setActiveTab("apply")}
-              className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer ${
+              className={`inline-flex items-center justify-center gap-2 min-h-11 px-3 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer touch-manipulation ${
                 activeTab === "apply"
                   ? "bg-[#193E8A] text-white shadow-xs"
                   : "text-slate-600 hover:text-[#193E8A]"
               }`}
             >
-              <GraduationCap className="w-4 h-4" weight="duotone" />
-              <span>{t("admission.tabApply")}</span>
+              <GraduationCap className="w-4 h-4 shrink-0" weight="duotone" />
+              <span className="truncate">{t("admission.tabApply")}</span>
             </button>
             <button
               type="button"
               onClick={() => setActiveTab("track")}
-              className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer ${
+              className={`inline-flex items-center justify-center gap-2 min-h-11 px-3 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer touch-manipulation ${
                 activeTab === "track"
                   ? "bg-[#193E8A] text-white shadow-xs"
                   : "text-slate-600 hover:text-[#193E8A]"
               }`}
             >
-              <IdentificationBadge className="w-4 h-4" weight="duotone" />
-              <span>{t("admission.tabTrack")}</span>
+              <IdentificationBadge className="w-4 h-4 shrink-0" weight="duotone" />
+              <span className="truncate">{t("admission.tabTrack")}</span>
             </button>
           </div>
         </div>
       </section>
 
       {/* Main Content Area */}
-      <section className="py-6 sm:py-10 bg-white">
+      <section className="py-5 sm:py-10 bg-white">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           {activeTab === "apply" ? (
             submittedRef ? (
               /* Official Submission Receipt Card */
-              <div className="rounded-3xl bg-white border-2 border-[#193E8A]/25 shadow-hinthar p-6 sm:p-10 text-center space-y-6 animate-fade-in">
+              <div className="rounded-2xl sm:rounded-3xl bg-white border-2 border-[#193E8A]/25 shadow-hinthar p-5 sm:p-10 text-center space-y-5 sm:space-y-6 animate-fade-in">
                 <div className="w-16 h-16 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto">
                   <CheckCircle className="w-10 h-10" weight="fill" />
                 </div>
@@ -353,12 +353,12 @@ export default function AdmissionPortalView({
                   </p>
                 </div>
 
-                <div className="rounded-2xl bg-[#F8FAFC] border border-slate-200 p-5 max-w-md mx-auto space-y-2">
+                <div className="rounded-2xl bg-[#F8FAFC] border border-slate-200 p-4 sm:p-5 max-w-md mx-auto space-y-2">
                   <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
                     {t("admission.referenceLabel")}
                   </p>
-                  <div className="flex items-center justify-center gap-3">
-                    <span className="text-2xl font-extrabold tracking-wider text-[#193E8A] font-mono">
+                  <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+                    <span className="text-xl sm:text-2xl font-extrabold tracking-wider text-[#193E8A] font-mono break-all">
                       {submittedRef}
                     </span>
                     <button
@@ -368,7 +368,7 @@ export default function AdmissionPortalView({
                         setCopiedRef(true);
                         window.setTimeout(() => setCopiedRef(false), 2000);
                       }}
-                      className="inline-flex items-center gap-1 rounded-lg bg-[#EEF3FC] hover:bg-[#193E8A] text-[#193E8A] hover:text-white px-2.5 py-1.5 text-xs font-bold transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1 min-h-9 rounded-lg bg-[#EEF3FC] hover:bg-[#193E8A] text-[#193E8A] hover:text-white px-2.5 py-1.5 text-xs font-bold transition-colors cursor-pointer touch-manipulation"
                     >
                       {copiedRef ? (
                         <>
@@ -388,11 +388,11 @@ export default function AdmissionPortalView({
                   </p>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-2.5 sm:gap-3 pt-2">
                   <button
                     type="button"
                     onClick={() => setActiveTab("track")}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#FFD600] hover:bg-[#ECC300] text-[#162033] text-xs sm:text-sm font-extrabold shadow-xs transition-all cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2 min-h-11 px-6 py-3 rounded-full bg-[#FFD600] hover:bg-[#ECC300] text-[#162033] text-xs sm:text-sm font-extrabold shadow-xs transition-all cursor-pointer touch-manipulation"
                   >
                     <IdentificationBadge className="w-4 h-4" weight="bold" />
                     <span>{t("admission.trackNow")}</span>
@@ -401,7 +401,7 @@ export default function AdmissionPortalView({
                   <button
                     type="button"
                     onClick={() => window.print()}
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-slate-300 bg-white text-xs font-bold text-[#1E232B] hover:bg-slate-50 transition-colors cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2 min-h-11 px-5 py-3 rounded-full border border-slate-300 bg-white text-xs font-bold text-[#1E232B] hover:bg-slate-50 transition-colors cursor-pointer touch-manipulation"
                   >
                     <Printer className="w-4 h-4" weight="bold" />
                     <span>{t("common.print")}</span>
@@ -415,7 +415,7 @@ export default function AdmissionPortalView({
                       setStudentName("");
                       setDocuments({});
                     }}
-                    className="px-4 py-3 text-xs font-bold text-[#193E8A] hover:underline cursor-pointer"
+                    className="inline-flex items-center justify-center min-h-11 px-4 py-3 text-xs font-bold text-[#193E8A] hover:underline cursor-pointer touch-manipulation"
                   >
                     {t("admission.submitAnother")}
                   </button>
@@ -425,11 +425,11 @@ export default function AdmissionPortalView({
               /* 3-Step Pearson Online Application Wizard */
               <form
                 onSubmit={handleSubmitApplication}
-                className="rounded-3xl bg-white border border-slate-200/90 shadow-hinthar overflow-hidden"
+                className="rounded-2xl sm:rounded-3xl bg-white border border-slate-200/90 shadow-hinthar overflow-hidden"
               >
                 {/* Step Indicator Header */}
-                <div className="bg-[#F8FAFC] border-b border-slate-200 px-6 py-5">
-                  <div className="grid grid-cols-3 gap-2">
+                <div className="bg-[#F8FAFC] border-b border-slate-200 px-3 py-3.5 sm:px-6 sm:py-5">
+                  <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
                     {(
                       [
                         [1, t("admission.step1")],
@@ -446,7 +446,7 @@ export default function AdmissionPortalView({
                           onClick={() => {
                             if (num < step) setStep(num);
                           }}
-                          className={`flex items-center gap-2.5 text-left rounded-xl p-2 transition-colors ${
+                          className={`flex flex-col sm:flex-row items-center gap-1.5 sm:gap-2.5 text-center sm:text-left rounded-xl p-1.5 sm:p-2 transition-colors ${
                             num < step ? "cursor-pointer hover:bg-white" : "cursor-default"
                           }`}
                         >
@@ -462,7 +462,7 @@ export default function AdmissionPortalView({
                             {done ? "✓" : num}
                           </span>
                           <span
-                            className={`text-xs font-bold truncate ${
+                            className={`text-[11px] sm:text-xs font-bold leading-tight line-clamp-2 sm:truncate ${
                               active ? "text-[#193E8A]" : "text-slate-600"
                             }`}
                           >
@@ -475,7 +475,7 @@ export default function AdmissionPortalView({
                 </div>
 
                 {/* Form Body */}
-                <div className="p-6 sm:p-8 space-y-6">
+                <div className="p-4 sm:p-8 space-y-5 sm:space-y-6">
                   {formError && (
                     <div
                       role="alert"
@@ -503,7 +503,7 @@ export default function AdmissionPortalView({
                             value={studentName}
                             onChange={(e) => setStudentName(e.target.value)}
                             placeholder="e.g. Aung Khant Kyaw"
-                            className="w-full min-h-11 rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-[#1E232B] focus:border-[#193E8A] outline-none"
+                            className="w-full min-h-11 rounded-xl border border-slate-300 px-4 py-2.5 text-base sm:text-sm text-[#1E232B] focus:border-[#193E8A] outline-none"
                           />
                         </div>
 
@@ -515,7 +515,7 @@ export default function AdmissionPortalView({
                             type="date"
                             value={dateOfBirth}
                             onChange={(e) => setDateOfBirth(e.target.value)}
-                            className="w-full min-h-11 rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-[#1E232B] focus:border-[#193E8A] outline-none"
+                            className="w-full min-h-11 rounded-xl border border-slate-300 px-4 py-2.5 text-base sm:text-sm text-[#1E232B] focus:border-[#193E8A] outline-none"
                           />
                         </div>
 
@@ -530,7 +530,7 @@ export default function AdmissionPortalView({
                                 e.target.value as "Male" | "Female" | "Other"
                               )
                             }
-                            className="w-full min-h-11 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-[#1E232B] focus:border-[#193E8A] outline-none"
+                            className="w-full min-h-11 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-base sm:text-sm text-[#1E232B] focus:border-[#193E8A] outline-none"
                           >
                             <option value="Male">Male</option>
                             <option value="Female">Female</option>
@@ -546,7 +546,7 @@ export default function AdmissionPortalView({
                             type="text"
                             value={nationality}
                             onChange={(e) => setNationality(e.target.value)}
-                            className="w-full min-h-11 rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-[#1E232B] focus:border-[#193E8A] outline-none"
+                            className="w-full min-h-11 rounded-xl border border-slate-300 px-4 py-2.5 text-base sm:text-sm text-[#1E232B] focus:border-[#193E8A] outline-none"
                           />
                         </div>
 
@@ -559,7 +559,7 @@ export default function AdmissionPortalView({
                             value={previousSchool}
                             onChange={(e) => setPreviousSchool(e.target.value)}
                             placeholder="Current or most recent school"
-                            className="w-full min-h-11 rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-[#1E232B] focus:border-[#193E8A] outline-none"
+                            className="w-full min-h-11 rounded-xl border border-slate-300 px-4 py-2.5 text-base sm:text-sm text-[#1E232B] focus:border-[#193E8A] outline-none"
                           />
                         </div>
                       </div>
@@ -569,7 +569,7 @@ export default function AdmissionPortalView({
                         <label className="block text-xs font-bold text-[#1E232B] mb-2">
                           {t("admission.preferredRegion")} *
                         </label>
-                        <div className="grid grid-cols-2 gap-3">
+                        <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-2.5 sm:gap-3">
                           {(["Yangon", "Mawlamyine"] as const).map((reg) => {
                             const active = preferredRegion === reg;
                             return (
@@ -577,7 +577,7 @@ export default function AdmissionPortalView({
                                 key={reg}
                                 type="button"
                                 onClick={() => setPreferredRegion(reg)}
-                                className={`min-h-11 rounded-xl border px-4 py-2.5 text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                                className={`min-h-12 rounded-xl border px-4 py-2.5 text-xs sm:text-sm font-bold transition-all cursor-pointer touch-manipulation ${
                                   active
                                     ? "border-[#193E8A] bg-[#EEF3FC] text-[#193E8A]"
                                     : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"
@@ -653,7 +653,7 @@ export default function AdmissionPortalView({
                         <select
                           value={academicStream}
                           onChange={(e) => setAcademicStream(e.target.value)}
-                          className="w-full min-h-11 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-[#1E232B] focus:border-[#193E8A] outline-none"
+                          className="w-full min-h-11 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-base sm:text-sm text-[#1E232B] focus:border-[#193E8A] outline-none"
                         >
                           {streams.map((val) => (
                             <option key={val} value={val}>
@@ -679,7 +679,7 @@ export default function AdmissionPortalView({
                                   key={sub.id}
                                   type="button"
                                   onClick={() => toggleSubject(sub.nameEn)}
-                                  className={`flex items-center justify-between gap-2 rounded-xl border px-3.5 py-2 text-left text-xs font-semibold transition-all cursor-pointer ${
+                                  className={`flex items-center justify-between gap-2 min-h-11 rounded-xl border px-3.5 py-2.5 text-left text-xs font-semibold transition-all cursor-pointer touch-manipulation ${
                                     checked
                                       ? "border-[#193E8A] bg-[#EEF3FC] text-[#193E8A]"
                                       : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
@@ -704,7 +704,7 @@ export default function AdmissionPortalView({
                         <button
                           type="button"
                           onClick={goNextFromStep1}
-                          className="inline-flex items-center gap-2 min-h-11 px-7 py-3 rounded-full bg-[#193E8A] hover:bg-[#2352B0] text-white text-xs sm:text-sm font-extrabold transition-colors cursor-pointer"
+                          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-12 px-7 py-3 rounded-full bg-[#193E8A] hover:bg-[#2352B0] text-white text-xs sm:text-sm font-extrabold transition-colors cursor-pointer touch-manipulation"
                         >
                           <span>{t("admission.nextStep")}</span>
                           <ArrowRight className="w-4 h-4" weight="bold" />
@@ -727,7 +727,7 @@ export default function AdmissionPortalView({
                             value={parentName}
                             onChange={(e) => setParentName(e.target.value)}
                             placeholder="Parent / Guardian full name"
-                            className="w-full min-h-11 rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-[#1E232B] focus:border-[#193E8A] outline-none"
+                            className="w-full min-h-11 rounded-xl border border-slate-300 px-4 py-2.5 text-base sm:text-sm text-[#1E232B] focus:border-[#193E8A] outline-none"
                           />
                         </div>
 
@@ -738,7 +738,7 @@ export default function AdmissionPortalView({
                           <select
                             value={relationship}
                             onChange={(e) => setRelationship(e.target.value)}
-                            className="w-full min-h-11 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-[#1E232B] focus:border-[#193E8A] outline-none"
+                            className="w-full min-h-11 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-base sm:text-sm text-[#1E232B] focus:border-[#193E8A] outline-none"
                           >
                             {relationships.map((val) => (
                               <option key={val} value={val}>
@@ -758,7 +758,7 @@ export default function AdmissionPortalView({
                             value={parentEmail}
                             onChange={(e) => setParentEmail(e.target.value)}
                             placeholder="guardian@example.com"
-                            className="w-full min-h-11 rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-[#1E232B] focus:border-[#193E8A] outline-none"
+                            className="w-full min-h-11 rounded-xl border border-slate-300 px-4 py-2.5 text-base sm:text-sm text-[#1E232B] focus:border-[#193E8A] outline-none"
                           />
                         </div>
 
@@ -772,7 +772,7 @@ export default function AdmissionPortalView({
                             value={parentPhone}
                             onChange={(e) => setParentPhone(e.target.value)}
                             placeholder="+95 9 ..."
-                            className="w-full min-h-11 rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-[#1E232B] focus:border-[#193E8A] outline-none"
+                            className="w-full min-h-11 rounded-xl border border-slate-300 px-4 py-2.5 text-base sm:text-sm text-[#1E232B] focus:border-[#193E8A] outline-none"
                           />
                         </div>
 
@@ -785,7 +785,7 @@ export default function AdmissionPortalView({
                             onChange={(e) =>
                               setIntendedStartTerm(e.target.value)
                             }
-                            className="w-full min-h-11 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-[#1E232B] focus:border-[#193E8A] outline-none"
+                            className="w-full min-h-11 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-base sm:text-sm text-[#1E232B] focus:border-[#193E8A] outline-none"
                           >
                             {terms.map((val) => (
                               <option key={val} value={val}>
@@ -802,7 +802,7 @@ export default function AdmissionPortalView({
                           <select
                             value={studyMode}
                             onChange={(e) => setStudyMode(e.target.value)}
-                            className="w-full min-h-11 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-[#1E232B] focus:border-[#193E8A] outline-none"
+                            className="w-full min-h-11 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-base sm:text-sm text-[#1E232B] focus:border-[#193E8A] outline-none"
                           >
                             {studyModes.map((val) => (
                               <option key={val} value={val}>
@@ -821,7 +821,7 @@ export default function AdmissionPortalView({
                             value={address}
                             onChange={(e) => setAddress(e.target.value)}
                             placeholder="Township & City"
-                            className="w-full min-h-11 rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-[#1E232B] focus:border-[#193E8A] outline-none"
+                            className="w-full min-h-11 rounded-xl border border-slate-300 px-4 py-2.5 text-base sm:text-sm text-[#1E232B] focus:border-[#193E8A] outline-none"
                           />
                         </div>
 
@@ -833,16 +833,16 @@ export default function AdmissionPortalView({
                             rows={3}
                             value={medicalNotes}
                             onChange={(e) => setMedicalNotes(e.target.value)}
-                            className="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-[#1E232B] focus:border-[#193E8A] outline-none"
+                            className="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base sm:text-sm text-[#1E232B] focus:border-[#193E8A] outline-none"
                           />
                         </div>
                       </div>
 
-                      <div className="pt-4 flex items-center justify-between gap-3">
+                      <div className="pt-4 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-2.5 sm:gap-3">
                         <button
                           type="button"
                           onClick={() => setStep(1)}
-                          className="inline-flex items-center gap-2 min-h-11 px-5 py-2.5 rounded-full border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer"
+                          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-12 px-5 py-2.5 rounded-full border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer touch-manipulation"
                         >
                           <ArrowLeft className="w-4 h-4" weight="bold" />
                           <span>{t("admission.prevStep")}</span>
@@ -851,7 +851,7 @@ export default function AdmissionPortalView({
                         <button
                           type="button"
                           onClick={goNextFromStep2}
-                          className="inline-flex items-center gap-2 min-h-11 px-7 py-3 rounded-full bg-[#193E8A] hover:bg-[#2352B0] text-white text-xs sm:text-sm font-extrabold transition-colors cursor-pointer"
+                          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-12 px-7 py-3 rounded-full bg-[#193E8A] hover:bg-[#2352B0] text-white text-xs sm:text-sm font-extrabold transition-colors cursor-pointer touch-manipulation"
                         >
                           <span>{t("admission.nextStep")}</span>
                           <ArrowRight className="w-4 h-4" weight="bold" />
@@ -929,7 +929,7 @@ export default function AdmissionPortalView({
                                 )}
                               </div>
 
-                              <label className="inline-flex items-center justify-center gap-2 min-h-10 px-4 py-2 rounded-xl bg-white border border-slate-300 hover:border-[#193E8A] text-xs font-bold text-[#193E8A] cursor-pointer shrink-0 transition-colors">
+                              <label className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-11 px-4 py-2.5 rounded-xl bg-white border border-slate-300 hover:border-[#193E8A] text-xs font-bold text-[#193E8A] cursor-pointer shrink-0 transition-colors touch-manipulation">
                                 {isBusy ? (
                                   <>
                                     <SpinnerGap className="w-4 h-4 animate-spin" />
@@ -988,11 +988,11 @@ export default function AdmissionPortalView({
                         </p>
                       </div>
 
-                      <div className="pt-4 flex items-center justify-between gap-3">
+                      <div className="pt-4 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-2.5 sm:gap-3">
                         <button
                           type="button"
                           onClick={() => setStep(2)}
-                          className="inline-flex items-center gap-2 min-h-11 px-5 py-2.5 rounded-full border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer"
+                          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-12 px-5 py-2.5 rounded-full border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer touch-manipulation"
                         >
                           <ArrowLeft className="w-4 h-4" weight="bold" />
                           <span>{t("admission.prevStep")}</span>
@@ -1001,7 +1001,7 @@ export default function AdmissionPortalView({
                         <button
                           type="submit"
                           disabled={submitting || Boolean(uploadingSlot)}
-                          className="inline-flex items-center gap-2 min-h-12 px-8 py-3 rounded-full bg-[#FFD600] hover:bg-[#ECC300] disabled:opacity-60 text-[#162033] text-xs sm:text-sm font-extrabold shadow-gold transition-all cursor-pointer"
+                          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-12 px-8 py-3 rounded-full bg-[#FFD600] hover:bg-[#ECC300] disabled:opacity-60 text-[#162033] text-xs sm:text-sm font-extrabold shadow-gold transition-all cursor-pointer touch-manipulation"
                         >
                           {submitting ? (
                             <>
@@ -1026,7 +1026,7 @@ export default function AdmissionPortalView({
             <div className="space-y-6 animate-fade-in">
               <form
                 onSubmit={handleCheckStatus}
-                className="rounded-3xl bg-white border border-slate-200/90 shadow-hinthar p-6 sm:p-8 space-y-5"
+                className="rounded-2xl sm:rounded-3xl bg-white border border-slate-200/90 shadow-hinthar p-4 sm:p-8 space-y-5"
               >
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
@@ -1041,7 +1041,7 @@ export default function AdmissionPortalView({
                         setLookupRef(e.target.value.toUpperCase())
                       }
                       placeholder="HIS-2026-123456"
-                      className="w-full min-h-11 rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-mono text-[#1E232B] focus:border-[#193E8A] outline-none"
+                      className="w-full min-h-11 rounded-xl border border-slate-300 px-4 py-2.5 text-base sm:text-sm font-mono text-[#1E232B] focus:border-[#193E8A] outline-none"
                     />
                   </div>
 
@@ -1055,7 +1055,7 @@ export default function AdmissionPortalView({
                       value={lookupEmail}
                       onChange={(e) => setLookupEmail(e.target.value)}
                       placeholder="guardian@example.com"
-                      className="w-full min-h-11 rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-[#1E232B] focus:border-[#193E8A] outline-none"
+                      className="w-full min-h-11 rounded-xl border border-slate-300 px-4 py-2.5 text-base sm:text-sm text-[#1E232B] focus:border-[#193E8A] outline-none"
                     />
                   </div>
                 </div>
@@ -1074,7 +1074,7 @@ export default function AdmissionPortalView({
                   <button
                     type="submit"
                     disabled={lookupLoading}
-                    className="inline-flex items-center gap-2 min-h-11 px-7 py-3 rounded-full bg-[#193E8A] hover:bg-[#2352B0] disabled:opacity-60 text-white text-xs sm:text-sm font-extrabold transition-colors cursor-pointer"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-12 px-7 py-3 rounded-full bg-[#193E8A] hover:bg-[#2352B0] disabled:opacity-60 text-white text-xs sm:text-sm font-extrabold transition-colors cursor-pointer touch-manipulation"
                   >
                     {lookupLoading ? (
                       <>
@@ -1092,7 +1092,7 @@ export default function AdmissionPortalView({
               </form>
 
               {lookupResult && (
-                <div className="rounded-3xl bg-white border-2 border-[#193E8A]/20 shadow-hinthar p-6 sm:p-8 space-y-5 animate-fade-in">
+                <div className="rounded-2xl sm:rounded-3xl bg-white border-2 border-[#193E8A]/20 shadow-hinthar p-4 sm:p-8 space-y-5 animate-fade-in">
                   <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
                     <div>
                       <p className="text-xs font-mono font-bold text-[#193E8A]">

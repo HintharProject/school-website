@@ -1,6 +1,6 @@
 import { getAuth } from "./auth";
 import { getDb, users, accounts } from "@/lib/db";
-import { eq, and, sql } from "drizzle-orm";
+import { eq, and } from "drizzle-orm";
 import { logAudit } from "./rbac";
 import { hashPassword } from "better-auth/crypto";
 

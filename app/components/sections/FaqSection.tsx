@@ -24,10 +24,10 @@ export default function FaqSection({
   return (
     <section
       id="faq"
-      className="py-16 sm:py-24 bg-[#F8FAFC] scroll-mt-20"
+      className="py-12 sm:py-20 lg:py-24 bg-[#F8FAFC] scroll-mt-20"
     >
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12 space-y-3">
+        <div className="text-center mb-8 sm:mb-12 space-y-3">
           <span className="inline-flex items-center gap-2 rounded-full bg-[#EEF3FC] px-3.5 py-1.5 text-xs font-extrabold text-[#193E8A] uppercase tracking-wider">
             <Question className="w-4 h-4" weight="duotone" />
             <span>
@@ -61,7 +61,7 @@ export default function FaqSection({
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
-                  className="w-full flex items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 text-left cursor-pointer"
+                  className="w-full min-h-13 flex items-center justify-between gap-3 sm:gap-4 px-4 sm:px-6 py-3.5 sm:py-5 text-left cursor-pointer touch-manipulation"
                 >
                   <span className="text-sm sm:text-base font-bold text-[#1E232B]">
                     {q}
@@ -78,8 +78,8 @@ export default function FaqSection({
                 </button>
 
                 {isOpen && (
-                  <div className="px-5 sm:px-6 pb-5 pt-0 text-sm text-slate-600 leading-relaxed border-t border-slate-100">
-                    <p className="pt-3.5">{a}</p>
+                  <div className="px-4 sm:px-6 pb-4 sm:pb-5 pt-0 text-sm text-slate-600 leading-relaxed border-t border-slate-100">
+                    <p className="pt-3 sm:pt-3.5">{a}</p>
                   </div>
                 )}
               </div>

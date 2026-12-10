@@ -29,8 +29,6 @@ import {
   WarningCircle,
   Clock,
   Archive,
-  Funnel,
-  Buildings,
   Check,
 } from "@phosphor-icons/react";
 
@@ -71,7 +69,6 @@ export default function AdminYearbookPage() {
   const [activeTab, setActiveTab] = useState<"scholars" | "batches">("scholars");
   const [batches, setBatches] = useState<BatchItem[]>([]);
   const [scholars, setScholars] = useState<ScholarItem[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
@@ -130,8 +127,6 @@ export default function AdminYearbookPage() {
       setScholars(scholarRes as unknown as ScholarItem[]);
     } catch (err) {
       console.error("Failed to load yearbook data:", err);
-    } finally {
-      setIsLoading(false);
     }
   };
 

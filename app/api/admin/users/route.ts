@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getServerSession } from "@/lib/auth/rbac";
-import { getUsers, deleteUserAction, updateUserStatusAction } from "@/lib/actions/users";
+import { getUsers, deleteUserAction } from "@/lib/actions/users";
 
 export async function GET() {
   try {

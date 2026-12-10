@@ -20,9 +20,9 @@ export default function TestimonialsSection({
   if (!testimonials || testimonials.length === 0) return null;
 
   return (
-    <section className="py-16 sm:py-24 bg-white border-b border-slate-100">
+    <section className="py-12 sm:py-20 lg:py-24 bg-white border-b border-slate-100">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
+        <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-12 space-y-3">
           <span className="inline-flex items-center gap-2 rounded-full bg-[#EEF3FC] px-3.5 py-1.5 text-xs font-extrabold text-[#193E8A] uppercase tracking-wider">
             <Quotes className="w-4 h-4" weight="fill" />
             <span>
@@ -49,7 +49,7 @@ export default function TestimonialsSection({
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
           {testimonials.map((item) => {
             const quote = locField(locale, item.quote, item.quoteMy);
             const role = locField(
@@ -62,7 +62,7 @@ export default function TestimonialsSection({
             return (
               <article
                 key={item.id}
-                className="rounded-3xl bg-[#F8FAFC] border border-slate-200/90 p-6 sm:p-7 flex flex-col justify-between space-y-6"
+                className="rounded-2xl sm:rounded-3xl bg-[#F8FAFC] border border-slate-200/90 p-5 sm:p-7 flex flex-col justify-between space-y-4 sm:space-y-6"
               >
                 <div className="space-y-4">
                   <div

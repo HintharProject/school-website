@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import {
   House,
-  Buildings,
   GraduationCap,
   UsersThree,
   IdentificationBadge,
@@ -13,9 +12,6 @@ import {
   ArrowRight,
   ShieldCheck,
   UserCheck,
-  CalendarBlank,
-  BookOpenText,
-  UserPlus,
 } from "@phosphor-icons/react";
 import {
   AdmissionApplication,
@@ -41,7 +37,6 @@ import {
 export default function AdminDashboardPage() {
   const [currentUser, setCurrentUser] =
     useState<UserProfile>(FALLBACK_GUEST_USER);
-  const [isLoaded, setIsLoaded] = useState(false);
 
   // Live Stats
   const [applications, setApplications] = useState<AdmissionApplication[]>([]);
@@ -108,8 +103,6 @@ export default function AdminDashboardPage() {
       }
     } catch (err) {
       console.warn("Dashboard data query note:", err);
-    } finally {
-      setIsLoaded(true);
     }
   };
 
